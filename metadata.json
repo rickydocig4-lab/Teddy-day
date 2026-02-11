@@ -1,0 +1,7 @@
+{
+  "name": "Copy of Teddy Day for Smriti",
+  "description": "A romantic, 6-slide swipeable experience for Teddy Day, featuring soft pastel aesthetics and heartwarming Hinglish messages for Smriti.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
