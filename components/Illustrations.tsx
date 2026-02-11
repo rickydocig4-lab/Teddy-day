@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { Heart, Globe } from 'lucide-react';
-import { IllustrationType } from '../types';
+import { IllustrationType } from '../types.ts';
 import { motion } from 'framer-motion';
 
 interface IllustrationProps {
@@ -138,7 +138,7 @@ const Illustrations: React.FC<IllustrationProps> = ({ type }) => {
             ease: "easeInOut" 
           }}
           whileTap={{ scale: 0.85, rotate: [0, -8, 8, 0], transition: { duration: 0.2 } }}
-          className="text-[14rem] cursor-pointer filter drop-shadow-[0_0_60px_rgba(251,207,232,0.4)] relative"
+          className="text-[10rem] sm:text-[14rem] cursor-pointer filter drop-shadow-[0_0_60px_rgba(251,207,232,0.4)] relative"
         >
           🧸
           <motion.div

@@ -14,7 +14,6 @@ const App: React.FC = () => {
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
-    // A sweet background melody for the romantic vibe
     const audio = new Audio('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3');
     audio.loop = true;
     audioRef.current = audio;
@@ -29,17 +28,21 @@ const App: React.FC = () => {
       if (isPlaying) {
         audioRef.current.pause();
       } else {
-        audioRef.current.play().catch(e => console.log("Audio play failed:", e));
+        audioRef.current.play().catch(e => {
+          console.warn("Audio play blocked by browser policy. Interaction required first.", e);
+        });
       }
       setIsPlaying(!isPlaying);
     }
   };
 
   const handleDragEnd = (_: any, info: PanInfo) => {
-    const threshold = 50;
-    if (info.offset.x < -threshold && currentIndex < SLIDES.length - 1) {
+    const threshold = 40;
+    const velocityThreshold = 0.5;
+    
+    if ((info.offset.x < -threshold || info.velocity.x < -velocityThreshold) && currentIndex < SLIDES.length - 1) {
       setCurrentIndex(prev => prev + 1);
-    } else if (info.offset.x > threshold && currentIndex > 0) {
+    } else if ((info.offset.x > threshold || info.velocity.x > velocityThreshold) && currentIndex > 0) {
       setCurrentIndex(prev => prev - 1);
     }
   };
@@ -61,7 +64,7 @@ const App: React.FC = () => {
 
   return (
     <div 
-      className={`relative h-screen w-full overflow-hidden flex flex-col items-center justify-center transition-colors duration-[1500ms] ease-in-out ${isFinalSlide ? 'bg-rose-900/90' : 'bg-[#FFF5F5]'}`}
+      className={`relative h-screen w-full overflow-hidden flex flex-col items-center justify-center transition-all duration-[1500ms] ease-in-out ${isFinalSlide ? 'bg-rose-900/90' : 'bg-[#FFF5F5]'}`}
     >
       {/* Background Layer */}
       {!isFinalSlide && (
@@ -83,9 +86,10 @@ const App: React.FC = () => {
 
       {/* Main Slide Content */}
       <motion.div
-        className="relative z-10 w-full max-w-lg cursor-grab active:cursor-grabbing px-4"
+        className="relative z-10 w-full max-w-lg cursor-grab active:cursor-grabbing px-4 h-full flex flex-col justify-center"
         drag="x"
         dragConstraints={{ left: 0, right: 0 }}
+        dragElastic={0.2}
         onDragEnd={handleDragEnd}
       >
         <Slide
@@ -96,14 +100,16 @@ const App: React.FC = () => {
       </motion.div>
 
       {/* Navigation Indicators */}
-      <div className="fixed bottom-8 z-20 flex flex-col items-center gap-4">
+      <div className="fixed bottom-8 z-20 flex flex-col items-center gap-4 w-full">
         <div className="flex gap-2">
           {SLIDES.map((_, idx) => (
-            <div
+            <motion.div
               key={idx}
-              className={`h-1.5 rounded-full transition-all duration-300 ${
-                idx === currentIndex ? 'w-6 bg-pink-400' : 'w-1.5 bg-pink-200'
-              }`}
+              animate={{
+                width: idx === currentIndex ? 24 : 6,
+                backgroundColor: idx === currentIndex ? COLORS.secondary : '#E5E7EB'
+              }}
+              className="h-1.5 rounded-full transition-all duration-300"
             />
           ))}
         </div>
@@ -112,45 +118,33 @@ const App: React.FC = () => {
           <button
             disabled={currentIndex === 0}
             onClick={() => setCurrentIndex(prev => Math.max(0, prev - 1))}
-            className={`p-2 transition-opacity ${currentIndex === 0 ? 'opacity-0' : 'opacity-100'}`}
+            className={`p-2 transition-opacity ${currentIndex === 0 ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
           >
             <ChevronLeft size={28} />
           </button>
           
           <span className={`text-[10px] font-bold uppercase tracking-[0.2em] transition-colors duration-1000 ${isFinalSlide ? 'text-pink-100' : 'text-pink-400/60'}`}>
-            {isFinalSlide ? 'Tapping sends love' : 'Swipe for more love'}
+            {isFinalSlide ? 'Love from me to you' : 'Swipe for more love'}
           </span>
 
           <button
             disabled={currentIndex === SLIDES.length - 1}
             onClick={() => setCurrentIndex(prev => Math.min(SLIDES.length - 1, prev + 1))}
-            className={`p-2 transition-opacity ${currentIndex === SLIDES.length - 1 ? 'opacity-0' : 'opacity-100'}`}
+            className={`p-2 transition-opacity ${currentIndex === SLIDES.length - 1 ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
           >
             <ChevronRight size={28} />
           </button>
         </div>
       </div>
 
-      {/* Corner Decorations */}
-      {!isFinalSlide && (
-        <>
-          <div className="fixed top-0 left-0 p-6 pointer-events-none opacity-20">
-            <span className="text-3xl">🧸</span>
-          </div>
-          <div className="fixed bottom-0 right-0 p-6 pointer-events-none opacity-20">
-            <span className="text-3xl">🌸</span>
-          </div>
-        </>
-      )}
-
-      {/* Celebration Message */}
+      {/* Celebration Message Overlay */}
       <AnimatePresence>
         {showConfetti && (
           <motion.div
             initial={{ opacity: 0, y: 30, scale: 0.8 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, scale: 1.2 }}
-            className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 text-5xl font-romantic text-pink-100 drop-shadow-[0_0_20px_rgba(255,255,255,0.5)] text-center pointer-events-none"
+            className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[100] text-5xl font-romantic text-pink-100 drop-shadow-[0_0_20px_rgba(255,255,255,0.5)] text-center pointer-events-none"
           >
             Hug Sent! <br/> ❤️🧸❤️
           </motion.div>

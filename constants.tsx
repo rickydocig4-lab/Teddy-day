@@ -1,5 +1,5 @@
 
-import { SlideContent } from './types';
+import { SlideContent } from './types.ts';
 
 export const SLIDES: SlideContent[] = [
   {
