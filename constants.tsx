@@ -33,10 +33,10 @@ export const SLIDES: SlideContent[] = [
     id: 3,
     title: "A Small Note... 💌",
     body: [
-      "Sorry for the delay Smriti... 😔",
-      "But I really loved the gift you prepared for me!",
-      "It truly touched my heart and made me feel so special ❤️✨",
-      "You are the best! 🧸💖"
+      "I really loved the gift you prepared for me!",
+      "It truly touched my heart Smriti... ❤️✨",
+      "You make me feel so special,",
+      "you are simply the best! 🧸💖"
     ],
     emoji: "💝",
     illustration: 'blush'
@@ -56,20 +56,6 @@ export const SLIDES: SlideContent[] = [
   },
   {
     id: 5,
-    title: "Cute Promise 💕",
-    body: [
-      "Promise karta hoon Smriti 💕",
-      "Jab tum sad hogi 😔",
-      "main tumhara teddy ban jaunga 🧸",
-      "Jab tum khush hogi 😄",
-      "main tumhari smile ka reason banunga 💫",
-      "Forever… only yours 💖♾️"
-    ],
-    emoji: "🤝",
-    illustration: 'teddy'
-  },
-  {
-    id: 6,
     title: "Blush Alert 😳",
     body: [
       "Warning ⚠️ Smriti 😳",
@@ -82,27 +68,15 @@ export const SLIDES: SlideContent[] = [
     illustration: 'blush'
   },
   {
-    id: 7,
+    id: 6,
     title: "Teddy Day Wish 🧸💖",
     body: [
       "Happy Teddy Day, Smriti 🧸💖",
-      "Tum meri duniya ho 🌍",
-      "meri kahani ho 📖",
-      "aur meri sabse pyari aadat ho 😘",
-      "Aaj teddy hai…",
+      "Tum meri duniya ho 🌍 aur meri sabse pyari aadat ho 😘",
+      "Aaj digital teddy hai…",
       "kal main khud aa ke hug dunga 🤗💫"
     ],
     emoji: "🌍",
-    illustration: 'world'
-  },
-  {
-    id: 8,
-    title: "Our Secret Hug 🤗",
-    body: [
-      "I am waiting ki kab jakar aap aise hug karoge mujhe",
-      "Tap on the teddy to give me a hug..."
-    ],
-    emoji: "🧸",
     illustration: 'big-teddy'
   }
 ];

@@ -1,8 +1,8 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { SlideContent } from '../types';
-import Illustrations from './Illustrations';
+import { SlideContent } from '../types.ts';
+import Illustrations from './Illustrations.tsx';
 
 interface SlideProps {
   content: SlideContent;
@@ -64,11 +64,11 @@ const Slide: React.FC<SlideProps> = ({ content, isActive, onSendHug }) => {
     }, 1500);
   };
 
-  const isSpecialSlide = content.illustration === 'big-teddy';
+  const isFinalSlide = content.id === 6;
 
   return (
     <div 
-      className={`flex flex-col items-center justify-center min-h-[80vh] w-full px-8 text-center select-none transition-all duration-1000 ${isSpecialSlide ? 'bg-black/40 rounded-[3rem] backdrop-blur-md shadow-2xl border border-white/5' : ''}`}
+      className={`flex flex-col items-center justify-center min-h-[75vh] w-full px-6 text-center select-none transition-all duration-1000 ${isFinalSlide ? 'bg-white/10 rounded-[2.5rem] backdrop-blur-md shadow-2xl border border-white/20' : ''}`}
       onMouseDown={handleInteraction}
       onTouchStart={handleInteraction}
     >
@@ -76,73 +76,75 @@ const Slide: React.FC<SlideProps> = ({ content, isActive, onSendHug }) => {
         {isActive && (
           <motion.div
             key={content.id}
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 1.1 }}
+            initial={{ opacity: 0, scale: 0.9, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 1.1, y: -20 }}
             transition={{ duration: 0.5 }}
-            className="flex flex-col items-center w-full max-w-md relative z-10"
+            className="flex flex-col items-center w-full max-w-sm relative z-10"
           >
-            <div className={`mb-8 relative ${isSpecialSlide ? 'mt-8' : ''}`}>
+            <div className={`mb-6 relative ${isFinalSlide ? 'mt-4' : ''}`}>
               <Illustrations type={content.illustration} />
-              {/* Contextual Floating Decoration */}
               <motion.div
                 animate={{ scale: [1, 1.3, 1], opacity: [0.4, 0.8, 0.4] }}
                 transition={{ duration: 3, repeat: Infinity }}
-                className="absolute -top-6 -right-6 text-3xl"
+                className="absolute -top-4 -right-4 text-2xl"
               >
-                {isSpecialSlide ? '✨' : '💖'}
+                {isFinalSlide ? '✨' : '💖'}
               </motion.div>
             </div>
 
             <motion.h1 
               animate={{ 
-                scale: [1, 1.05, 1],
+                scale: [1, 1.03, 1],
                 textShadow: [
                   "0 0 10px rgba(251,207,232,0.3)",
-                  "0 0 25px rgba(251,207,232,0.7)",
+                  "0 0 20px rgba(251,207,232,0.5)",
                   "0 0 10px rgba(251,207,232,0.3)"
                 ]
               }}
-              transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-              className={`text-4xl font-romantic mb-8 soft-glow ${isSpecialSlide ? 'text-pink-300' : 'text-amber-900'}`}
+              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+              className={`text-3xl font-romantic mb-6 soft-glow ${isFinalSlide ? 'text-pink-100' : 'text-amber-900'}`}
             >
               {content.title}
             </motion.h1>
 
-            <div className="space-y-4 min-h-[140px]">
+            <div className="space-y-3 min-h-[120px]">
               {content.body.map((line, idx) => (
-                <div key={idx} className={`text-xl font-medium leading-relaxed italic ${isSpecialSlide ? 'text-pink-100/90' : 'text-amber-800'}`}>
-                  <TypewriterText text={line} delay={0.4 + idx * 0.7} />
+                <div key={idx} className={`text-lg font-medium leading-relaxed italic ${isFinalSlide ? 'text-pink-50' : 'text-amber-800'}`}>
+                  <TypewriterText text={line} delay={0.3 + idx * 0.5} />
                 </div>
               ))}
             </div>
 
-            {/* Now Slide ID 7 is the Wish slide */}
-            {content.id === 7 && (
+            {isFinalSlide && (
               <motion.button
+                initial={{ opacity: 0, y: 20 }}
                 animate={{ 
-                  y: [0, -12, 0],
+                  opacity: 1,
+                  y: [0, -8, 0],
                   boxShadow: [
                     "0 4px 6px rgba(244, 114, 182, 0.2)",
-                    "0 15px 30px rgba(244, 114, 182, 0.5)",
+                    "0 12px 24px rgba(244, 114, 182, 0.4)",
                     "0 4px 6px rgba(244, 114, 182, 0.2)"
                   ]
                 }}
-                transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
+                transition={{ 
+                  opacity: { delay: 1.5, duration: 0.5 },
+                  y: { duration: 2.5, repeat: Infinity, ease: "easeInOut" }
+                }}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
                 onClick={(e) => { e.stopPropagation(); onSendHug?.(); }}
-                className="mt-12 bg-gradient-to-br from-pink-300 to-pink-500 text-white font-bold py-5 px-12 rounded-full shadow-2xl flex items-center gap-3 text-2xl border-2 border-white/20"
+                className="mt-8 bg-gradient-to-r from-pink-400 to-rose-400 text-white font-bold py-4 px-10 rounded-full shadow-xl flex items-center gap-2 text-xl border border-white/30"
               >
-                Send Hug 🤗
-                <motion.span animate={{ scale: [1, 1.4, 1] }} transition={{ duration: 1, repeat: Infinity }}>✨</motion.span>
+                Send Big Hug 🤗
+                <motion.span animate={{ scale: [1, 1.3, 1] }} transition={{ duration: 1, repeat: Infinity }}>💝</motion.span>
               </motion.button>
             )}
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Floating Interactive Elements */}
       <AnimatePresence>
         {emojis.map((em) => (
           <motion.div
@@ -150,14 +152,14 @@ const Slide: React.FC<SlideProps> = ({ content, isActive, onSendHug }) => {
             initial={{ opacity: 1, scale: 0, x: em.x, y: em.y }}
             animate={{ 
               opacity: 0, 
-              scale: [0.5, 2, 2.5], 
-              y: em.y - 250, 
-              x: em.x + (Math.random() * 120 - 60),
-              rotate: Math.random() * 720 - 360 
+              scale: [0.5, 1.5, 2], 
+              y: em.y - 200, 
+              x: em.x + (Math.random() * 100 - 50),
+              rotate: Math.random() * 360 
             }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 1.4, ease: "easeOut" }}
-            className="fixed pointer-events-none text-5xl z-[100]"
+            transition={{ duration: 1.2, ease: "easeOut" }}
+            className="fixed pointer-events-none text-4xl z-[100]"
             style={{ left: 0, top: 0 }}
           >
             {em.emoji}
